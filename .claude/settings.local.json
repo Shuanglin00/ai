@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find ./src -name \"*.java\" -exec grep -l -E \"\\(apiKey|apiSecret|password|secret|token|key|credential\\)\" {} \\\\; 2>/dev/null | head -20)",
+      "Bash(grep -l \"@Value\" ./src/main/java/com/shuanglin/ai/langchain4j/store/*.java 2>/dev/null)",
+      "Bash(grep -r -l \"http://\\\\|https://\\\\|apiKey\\\\|api-key\\\\|password\\\\|secret\\\\|token\" ./src/main/java --include=\"*.java\" 2>/dev/null | head -20)",
+      "Bash(grep -r \"import.*config\\\\|MilvusProperties\\\\|Neo4jProperties\\\\|GeminiProperties\\\\|KimiProperties\\\\|MiniMaxProperties\\\\|OllamaProperties\\\\|QwenProperties\" ./src/main/java --include=\"*.java\" 2>/dev/null | head -20)",
+      "Bash(git init:*)",
+      "Bash(git remote:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}
